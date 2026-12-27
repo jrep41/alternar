@@ -5,6 +5,7 @@ from tkinter import filedialog, messagebox
 
 class PDFMergerApp:
     def __init__(self, root):
+        """Inicializa la ventana principal y construye la interfaz gráfica."""
         self.root = root
         self.root.title("Combinador de PDFs Inglés-Español")
 
@@ -53,11 +54,13 @@ class PDFMergerApp:
         ).grid(row=3, column=1, pady=15)
 
     def browse_file(self, file_var):
+        """Abre un diálogo para seleccionar un PDF y guarda su ruta en file_var."""
         filename = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
         if filename:
             file_var.set(filename)
 
     def save_file(self, file_var):
+        """Abre un diálogo para elegir dónde guardar el PDF resultante y guarda la ruta en file_var."""
         filename = filedialog.asksaveasfilename(
             defaultextension=".pdf", filetypes=[("PDF files", "*.pdf")]
         )
@@ -65,6 +68,7 @@ class PDFMergerApp:
             file_var.set(filename)
 
     def merge_pdfs(self):
+        """Combina los PDFs en inglés y español alternando sus páginas en un único archivo de salida."""
         try:
             if not self.english_pdf.get() or not self.spanish_pdf.get():
                 messagebox.showerror("Error", "Debe seleccionar ambos archivos PDF")
