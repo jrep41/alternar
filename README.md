@@ -1,4 +1,4 @@
-# Alternar
+# PDF español a inglés
 
 Aplicación de escritorio sencilla para combinar dos archivos PDF —uno en inglés y otro en español— alternando sus páginas. El resultado queda en este orden: página 1 en inglés, página 1 en español, página 2 en inglés, página 2 en español, y así sucesivamente.
 
